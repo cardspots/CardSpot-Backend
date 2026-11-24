@@ -1,0 +1,9 @@
+-- Migration number: 0001 	 2026-11-24T09:49:30.697Z
+CREATE TABLE IF NOT EXISTS users (
+    -- 用户基本注册信息
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    email TEXT UNIQUE,
+    passwd_hash TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
