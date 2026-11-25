@@ -4,6 +4,7 @@ import bcrypt from 'bcryptjs' //HASH算法
 import { cors } from 'hono/cors'
 
 import auth from './routes/auth.js'
+import sel from './routes/select.js'
 
 const app = new Hono()
 
@@ -16,12 +17,21 @@ app.use(
 		credentials: true,
 	}),
 )
+app.use(
+	'/sel/*',
+	cors({
+		origin: 'http://localhost:5173',
+		allowMethods: ['POST', 'GET', 'OPTIONS'],
+		allowHeaders: ['Content-Type', 'Authorization'],
+	}),
+)
 
 app.get('/', (c) => {
 	return c.text('Hello Hono!')
 })
 
 app.route('/auth', auth)
+app.route('/sel', sel)
 
 app.onError((err, c) => {
 	if (err instanceof HTTPException) {

@@ -40,7 +40,7 @@ CREATE TABLE IF NOT EXISTS merchant (
     company_id INTEGER,-- 关联的连锁品牌id
     address TEXT NOT NULL,
     city TEXT NOT NULL,
-    district TEXT,
+    district TEXT,-- 区域（比如海淀、黄埔、屯门、新宿、曼哈顿）
     lng REAL NOT NULL CHECK(lng BETWEEN -180 AND 180),
     lat REAL NOT NULL CHECK(lat BETWEEN -90 AND 90),
     added_user_id INTEGER, --关联users id
@@ -101,6 +101,7 @@ CREATE TABLE IF NOT EXISTS entryMode(
 
 -- 索引
 -- 用索引查询时使用SELECT * FROM merchant WHERE company_id = 5;就可以，没有什么特殊的语法
+-- 用户权限索引
 CREATE INDEX IF NOT EXISTS idx_user_role_id
     ON users(role_id);
 -- 商家和品牌之间的索引
