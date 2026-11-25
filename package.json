@@ -7,10 +7,16 @@
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "db:local": "rm -rf .wrangler/state && wrangler d1 migrations apply cardspotdb --local",
-    "db:remote": "npx wrangler d1 migrations apply cardspotdb --remote"
+    "db:remote": "npx wrangler d1 migrations apply cardspotdb --remote",
+    "format": "prettier --write src/*"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
+    "cookie": "^2.0.2",
+    "cors": "^2.8.6",
     "hono": "^4.13.21"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.1"
   }
 }
