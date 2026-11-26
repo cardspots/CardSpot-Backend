@@ -18,19 +18,28 @@ export async function verifyTurnstile(token, secret, ip, allowedHostnames) {
 			}),
 		})
 
-		if (!response.ok) return false
+		if (!response.ok) {
+            return { success: false, reason: 'siteverify-http-error' }
+        }
 
 		const result = await response.json()
 
-		console.log('Success:', result.success)
-		console.log('Action:', JSON.stringify(result.action))
-		console.log('Hostname:', result.hostname)
-		console.log('Action match:', result.action === 'register')
+		if (result.success !== true) {
+            return {
+                success: false,
+                reason: 'turnstile-failed',
+                errorCodes: result['error-codes'],
+            }
+        }
+		if (!allowedHostnames.includes(result.hostname)) {
+            return {
+                success: false,
+                reason: 'hostname-mismatch',
+                hostname: result.hostname,
+            }
+        }
 
-		return (
-			result.success === true &&
-			allowedHostnames.includes(result.hostname)
-		)
+		return { success: true }
 	} catch (err) {
 		console.error('Turnstile verification error:', err)
 		return false
