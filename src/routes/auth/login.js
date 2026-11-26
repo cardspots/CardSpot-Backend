@@ -6,6 +6,7 @@ import bcrypt from 'bcryptjs'
 const login = new Hono()
 
 login.post('/', async (c) => {
+	console.log('LOGIN ROUTE HIT')
 	const body = await c.req.json().catch(() => null) //调用用户post的元数据
 	if (!body) return c.json({ error: '你发的JSON事滚木么？' }, 400) //丫的啥也没有
 	const { email, password } = body
