@@ -1,3 +1,5 @@
+// src/routes/system.js
+
 import { Hono } from 'hono'
 
 import rn from './system/routesName'

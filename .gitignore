@@ -29,6 +29,8 @@ coverage
 
 .eslintcache
 
+todo
+
 # Cypress
 /cypress/videos/
 /cypress/screenshots/

@@ -1,3 +1,4 @@
+// src/routes/system/routesName.js
 import { Hono } from 'hono'
 
 const rn = new Hono()
@@ -9,7 +10,7 @@ rn.get('/', async (c) => {
 			return c.json({ error: '没有用户' }, 200)
 		return c.json(userList.results)
 	} catch {
-		return c.json({ error: '服务器错误' }, 500)
+		return c.json({ error: '服务器错误',detail: err.message }, 500)
 	}
 })
 
