@@ -5,24 +5,19 @@ import { cors } from 'hono/cors'
 
 import auth from './routes/auth.js'
 import sel from './routes/select.js'
+import pf from './routes/profile.js'
+import sys from './routes/system.js'
 
 const app = new Hono()
 
 app.use(
-	'/auth/*',
+	'*',
 	cors({
-		origin: 'http://localhost:5173',
-		allowMethods: ['POST', 'GET', 'OPTIONS'],
+		origin: ['https://cardspot.mtf.lgbt', 'http://localhost:5173'],
+		allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
 		allowHeaders: ['Content-Type', 'Authorization'],
+		maxAge: 86400,
 		credentials: true,
-	}),
-)
-app.use(
-	'/sel/*',
-	cors({
-		origin: 'http://localhost:5173',
-		allowMethods: ['POST', 'GET', 'OPTIONS'],
-		allowHeaders: ['Content-Type', 'Authorization'],
 	}),
 )
 
@@ -32,6 +27,8 @@ app.get('/', (c) => {
 
 app.route('/auth', auth)
 app.route('/sel', sel)
+app.route('/profile', pf)
+app.route('/sys', sys)
 
 app.onError((err, c) => {
 	if (err instanceof HTTPException) {

@@ -5,11 +5,12 @@
 CREATE TABLE IF NOT EXISTS users (
     -- 用户基本注册信息
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL,
+    name TEXT NOT NULL UNIQUE,
     email TEXT UNIQUE,
     passwd_hash TEXT NOT NULL,
     role_id INT NOT NULL,
     email_verify INT NOT NULL CHECK(email_verify IN (1,0)),
+    banned INT NOT NULL CHECK(banned IN (1,0)) DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (role_id)
         REFERENCES role(id)
@@ -39,8 +40,9 @@ CREATE TABLE IF NOT EXISTS merchant (
     name TEXT NOT NULL,
     company_id INTEGER,-- 关联的连锁品牌id
     address TEXT NOT NULL,
-    city TEXT NOT NULL,
-    district TEXT,-- 区域（比如海淀、黄埔、屯门、新宿、曼哈顿）
+    prov TEXT NOT NULL,-- 省份
+    city TEXT NOT NULL,-- 城市
+    district TEXT,-- 区域（比如海淀、黄埔、屯门、新宿等）
     lng REAL NOT NULL CHECK(lng BETWEEN -180 AND 180),
     lat REAL NOT NULL CHECK(lat BETWEEN -90 AND 90),
     added_user_id INTEGER, --关联users id

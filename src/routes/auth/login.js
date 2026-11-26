@@ -40,7 +40,7 @@ login.post('/', async (c) => {
 
 	// 签发 JWT
 	const payload = {
-		sub: user.id, // 标准字段，存用户 ID
+		sub: String(user.id), // 标准字段，存用户 ID
 		name: user.name,
 		exp: Math.floor(Date.now() / 1000) + 60 * 60 * 24, // 24 小时后过期
 	}

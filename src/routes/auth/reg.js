@@ -23,7 +23,7 @@ reg.post('/', async (c) => {
 		}
 		if (typeof email !== 'string' || !EMAIL_RE.test(email.trim()))
 			return c.json({ error: '邮箱格式错误' }, 400)
-		if (!turnstileToken) return c.json({ error: '请证明你是人' })
+		if (!turnstileToken) return c.json({ error: '请证明你是人' }, 400)
 
 		// Cloudflare Turnstile 验证
 		const allowedHostnames =
