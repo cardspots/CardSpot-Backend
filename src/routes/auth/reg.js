@@ -29,7 +29,7 @@ reg.post('/', async (c) => {
 		const allowedHostnames =
 			c.env.ENVIRONMENT === 'dev'
 				? ['localhost', '127.0.0.1']
-				: ['mtf.lgbt']
+				: ['cardspot.mtf.lgbt']
 		const verified = await verifyTurnstile(
 			body.turnstileToken,
 			c.env.TURNSTILE_SECRET,

@@ -29,7 +29,6 @@ export async function verifyTurnstile(token, secret, ip, allowedHostnames) {
 
 		return (
 			result.success === true &&
-			result.action === 'register' &&
 			allowedHostnames.includes(result.hostname)
 		)
 	} catch (err) {
