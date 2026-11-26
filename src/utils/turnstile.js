@@ -1,10 +1,6 @@
 const VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify'
 
 export async function verifyTurnstile(token, secret, ip, allowedHostnames) {
-	console.log('verifyTurnstile called:', {
-		allowedHostnames,
-		hasToken: Boolean(token),
-	})
     if (typeof token !== 'string' || !token || !secret) {
         return {
             success: false,
@@ -35,11 +31,6 @@ export async function verifyTurnstile(token, secret, ip, allowedHostnames) {
 
         const result = await response.json()
 
-        console.log('Turnstile result:', {
-            success: result.success,
-            hostname: result.hostname,
-            errorCodes: result['error-codes'],
-        })
 
         if (result.success !== true) {
             return {
