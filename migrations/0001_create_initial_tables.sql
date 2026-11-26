@@ -27,7 +27,7 @@ CREATE TABLE IF NOT EXISTS users (
         ON DELETE CASCADE
 );
 INSERT OR IGNORE INTO users (name,email,passwd_hash,role_id,email_verify,banned)
-    VALUES ('TEST','fuck@pronhub.com','1145141919810',1,1,0);
+    VALUES ('TEST','fuck@pronhub.com','1145141919810',3,1,0);
 
 -- 连锁品牌表
 CREATE TABLE IF NOT EXISTS company (

@@ -37,8 +37,15 @@ reg.post('/', async (c) => {
 			allowedHostnames,
 		)
 
-		if (!verified) {
-			return c.json({ error: '人機驗證失敗' }, 403)
+		if (!verified.success) {
+			console.error('Turnstile rejected:', verified)
+			return c.json(
+				{
+					error: '人機驗證失敗',
+					detail: verified, // 仅用于临时排查
+				},
+				403,
+			)
 		}
 
 		const name = String(username).trim()
