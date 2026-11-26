@@ -1,6 +1,16 @@
 -- Migration number: 0001 	 2026-11-24T09:49:30.697Z
 
 -- 表
+-- 用户权限表
+CREATE TABLE IF NOT EXISTS role (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL
+);
+INSERT OR IGNORE INTO role (name)
+    VALUES
+        ('Admin'),
+        ('Merchant'),
+        ('User');
 -- 用户表
 CREATE TABLE IF NOT EXISTS users (
     -- 用户基本注册信息
@@ -16,17 +26,8 @@ CREATE TABLE IF NOT EXISTS users (
         REFERENCES role(id)
         ON DELETE CASCADE
 );
-
--- 用户权限表
-CREATE TABLE IF NOT EXISTS role (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL
-);
-INSERT INTO role (name)
-    VALUES
-        ('Admin'),
-        ('Merchant'),
-        ('User');
+INSERT OR IGNORE INTO users (name,email,passwd_hash,role_id,email_verify,banned)
+    VALUES ('TEST','fuck@pronhub.com','1145141919810',1,1,0);
 
 -- 连锁品牌表
 CREATE TABLE IF NOT EXISTS company (
