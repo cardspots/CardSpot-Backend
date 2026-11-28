@@ -1,3 +1,5 @@
+// src/utils/auth.js
+
 import { verify } from 'hono/jwt'
 import { getCookie } from 'hono/cookie'
 

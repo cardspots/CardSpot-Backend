@@ -6,7 +6,7 @@ import bcrypt from 'bcryptjs'
 const login = new Hono()
 
 login.post('/', async (c) => {
-	try{
+	try {
 		const body = await c.req.json().catch(() => null) //调用用户post的元数据
 		if (!body) return c.json({ error: '你发的JSON事滚木么？' }, 400) //丫的啥也没有
 		const { email, password } = body
@@ -60,9 +60,8 @@ login.post('/', async (c) => {
 			ok: true,
 			user: { id: user.id, name: user.name },
 		})
-	}catch(e){
-		console.error('LOGIN ERROR:', e?.stack || e)
-        return c.json({ error: 'Internal Server Error' }, 500)
+	} catch (e) {
+		return c.json({ error: 'Internal Server Error' }, 500)
 	}
 })
 

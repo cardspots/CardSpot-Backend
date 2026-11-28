@@ -1,15 +1,15 @@
+// src/routes/profile.js
+
 import { Hono } from 'hono'
-import { authMiddleware } from '../utils/auth'
+import { authMiddleware } from '../utils/auth.js'
+import { optionalAuthMiddleware } from '../utils/optionalAuth.js'
 
 const pf = new Hono()
 
-pf.get('/:username', authMiddleware, async (c) => {
+pf.get('/:username', optionalAuthMiddleware, async (c) => {
 	const username = c.req.param('username')
 	const user = c.get('user')
-	let myself = false
-	if (username == user.name) {
-		myself = true
-	}
+	const myself = user ? username === user.name : false
 
 	try {
 		const userProfile = await c.env.DB.prepare(
@@ -22,6 +22,26 @@ pf.get('/:username', authMiddleware, async (c) => {
 			ok: true,
 			userProfile,
 			myself: myself,
+		})
+	} catch {
+		return c.json({ error: '服务器错误' }, 500)
+	}
+})
+
+pf.get('/', authMiddleware, async (c) => {
+	const user = c.get('user')
+	console.log(user)
+
+	try {
+		const userProfile = await c.env.DB.prepare(
+			`SELECT id,name,role_id,email_verify,banned FROM users WHERE name = ?`,
+		)
+			.bind(user.name)
+			.first()
+		if (!userProfile) return c.json({ error: '查无此人' }, 404)
+		return c.json({
+			ok: true,
+			userProfile,
 		})
 	} catch {
 		return c.json({ error: '服务器错误' }, 500)

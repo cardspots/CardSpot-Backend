@@ -1,3 +1,4 @@
+//src/routes/auth.js
 import { Hono } from 'hono'
 
 import login from './auth/login.js'

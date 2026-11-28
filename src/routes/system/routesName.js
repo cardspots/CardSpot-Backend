@@ -9,8 +9,8 @@ rn.get('/', async (c) => {
 		if (userList.results.length === 0)
 			return c.json({ error: '没有用户' }, 200)
 		return c.json(userList.results)
-	} catch(e) {
-		return c.json({ error: '服务器错误',detail: e.message }, 500)
+	} catch (e) {
+		return c.json({ error: '服务器错误', detail: e.message }, 500)
 	}
 })
 

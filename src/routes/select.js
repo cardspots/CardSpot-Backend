@@ -17,7 +17,7 @@ sel.post('/', async (c) => {
         LEFT JOIN users AS added_user
             ON merchant.added_user_id = added_user.id
         LEFT JOIN users AS verify_merchant_user
-            ON merchant.verify = added_user.id
+            ON merchant.verify = verify_merchant_user.id
         WHERE merchant.city = ?
     `
 	const params = [city]
