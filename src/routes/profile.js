@@ -42,6 +42,7 @@ pf.get('/', authMiddleware, async (c) => {
 		return c.json({
 			ok: true,
 			userProfile,
+			myself: true,
 		})
 	} catch {
 		return c.json({ error: '服务器错误' }, 500)

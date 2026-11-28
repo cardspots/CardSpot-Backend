@@ -15,7 +15,6 @@ app.use(
 		origin: ['https://cardspot.mtf.lgbt', 'http://localhost:5173'],
 		allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
 		allowHeaders: ['Content-Type', 'Authorization'],
-		credentials: true, // 允许携带 Cookie
 		maxAge: 86400,
 		credentials: true,
 	}),

@@ -10,7 +10,7 @@ export const authMiddleware = async (c, next) => {
 	console.log('token:' + token)
 
 	if (!token) {
-		return c.json({ error: '请先登录'+token }, 401)
+		return c.json({ error: '请先登录' + token }, 401)
 	}
 
 	try {
