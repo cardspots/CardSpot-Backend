@@ -19,7 +19,8 @@ login.post('/', async (c) => {
 			//密码不能小于八个字符
 			return c.json({ error: '什么玩意这是，发的还是字符串么' }, 400)
 		}
-		if (typeof email !== 'string') return c.json({ error: '邮箱格式错误' }, 400)
+		if (typeof email !== 'string')
+			return c.json({ error: '邮箱格式错误' }, 400)
 
 		const mail = String(email).trim().toLowerCase() //防止有啥子写抽象邮箱
 

@@ -7,8 +7,10 @@ export const authMiddleware = async (c, next) => {
 	// 获取 Cookie 中的 JWT
 	const token = getCookie(c, 'auth_token')
 
+	console.log('token:' + token)
+
 	if (!token) {
-		return c.json({ error: '请先登录' }, 401)
+		return c.json({ error: '请先登录'+token }, 401)
 	}
 
 	try {

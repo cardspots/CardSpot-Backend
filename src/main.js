@@ -21,7 +21,7 @@ app.use(
 )
 
 app.get('/', (c) => {
-	return c.text('Hello Hono!')
+	return c.text('操你妈你个臭傻逼🤣')
 })
 
 app.route('/auth', auth)
