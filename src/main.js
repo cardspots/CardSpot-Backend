@@ -3,7 +3,7 @@ import { HTTPException } from 'hono/http-exception'
 import { cors } from 'hono/cors'
 
 import auth from './routes/auth.js'
-import sel from './routes/select.js'
+import data from './routes/data.js'
 import pf from './routes/profile.js'
 import sys from './routes/system.js'
 
@@ -25,7 +25,7 @@ app.get('/', (c) => {
 })
 
 app.route('/auth', auth)
-app.route('/sel', sel)
+app.route('/data', data)
 app.route('/profile', pf)
 app.route('/sys', sys)
 

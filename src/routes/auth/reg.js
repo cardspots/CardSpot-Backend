@@ -26,10 +26,7 @@ reg.post('/', async (c) => {
 		if (!turnstileToken) return c.json({ error: '请证明你是人' }, 400)
 
 		// Cloudflare Turnstile 验证
-		const allowedHostnames =
-			c.env.ENVIRONMENT === 'dev'
-				? ['localhost', '127.0.0.1']
-				: ['cardspot.mtf.lgbt']
+		const allowedHostnames = c.env.ENVIRONMENT
 		const verified = await verifyTurnstile(
 			body.turnstileToken,
 			c.env.TURNSTILE_SECRET,

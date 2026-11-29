@@ -48,4 +48,25 @@ sel.post('/', async (c) => {
 	})
 })
 
+sel.get('/company', async (c) => {
+	try {
+		const company = await c.env.DB.prepare('SELECT * FROM company').all()
+
+		//如果没有公司，返回err
+		if (!company.results || company.results == 0)
+			return c.json({ error: '暂时没有连锁品牌' }, 404)
+		return c.json({
+			ok: true,
+			company,
+		})
+	} catch {
+		return c.json(
+			{
+				error: '伺服器內部錯誤',
+			},
+			500,
+		)
+	}
+})
+
 export default sel
