@@ -62,7 +62,9 @@ CREATE TABLE IF NOT EXISTS merchant (
     
     FOREIGN KEY (verify)-- 对users id的外键约束
         REFERENCES users(id)
-        ON DELETE SET NULL
+        ON DELETE SET NULL,
+    
+    UNIQUE(lat,lng,address,company_id)
 );
 
 -- 卡组织信息，用于保存支持的卡组织的商家

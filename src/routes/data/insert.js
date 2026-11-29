@@ -1,5 +1,6 @@
 import { Hono } from 'hono'
 import { authMiddleware } from '../../utils/auth.js'
+import { verifyTurnstile } from '../../utils/turnstile.js'
 
 const ins = new Hono()
 
@@ -18,8 +19,16 @@ ins.post('/', authMiddleware, async (c) => {
 		selfService,
 		turnstileToken,
 	} = body
+
+	//将非必填项填充为NULL
+
+	const company_id_ins = company_id ? company_id : null
+	const district_ins = district ? district : null
+	const selfService_ins = selfService ? selfService : null
+
 	//if(!company_id)
 	const user = c.get('user')
+	console.log(user)
 
 	try {
 		if (!turnstileToken) return c.json({ error: '请证明你是人' }, 400)
@@ -42,6 +51,44 @@ ins.post('/', authMiddleware, async (c) => {
 			)
 		}
 
+		try {
+			//console.log(name,company_id,address,prov,city,district,lng,lat,user.sub,selfService)
+			await c.env.DB.prepare(
+				`INSERT INTO merchant (
+					name,
+					company_id,
+					address,
+					prov,
+					city,
+					district,
+					lng,lat,
+					added_user_id,
+					selfService
+				) VALUES(?,?,?,?,?,?,?,?,?,?)`,
+			)
+				.bind(
+					name,
+					company_id_ins,
+					address,
+					prov,
+					city,
+					district_ins,
+					lng,
+					lat,
+					user.sub,
+					selfService_ins,
+				)
+				.run()
+		} catch (e) {
+			if (String(e).includes('UNIQUE')) {
+				return c.json(
+					{ error: '似乎已经有这家店了，去查一下吧。' },
+					409,
+				)
+			}
+			throw e
+		}
+
 		return c.json(
 			{
 				ok: true,
@@ -50,10 +97,14 @@ ins.post('/', authMiddleware, async (c) => {
 			201,
 		)
 	} catch (e) {
-		return c.json({
-			message: '服务器内部错误',
-			detail: e,
-		})
+		console.error('Merchant API ERROR:', e)
+		return c.json(
+			{
+				message: '服务器内部错误',
+				detail: e,
+			},
+			500,
+		)
 	}
 })
 
