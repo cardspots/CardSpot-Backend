@@ -1,4 +1,4 @@
-name = "cardspot-server"          # Worker 名称，只能用字母、数字和连字符
+name = "cardspot-server"          # Worker 名称，只能用字母、数字和连字符。
 main = "src/main.js"             # 你的 Hono 入口文件路径
 compatibility_date = "2026-08-08" # 兼容日期，建议用当天或近期日期
 
