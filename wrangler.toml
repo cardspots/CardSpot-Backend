@@ -5,7 +5,7 @@ compatibility_date = "2026-08-08" # 兼容日期，建议用当天或近期日�
 [[d1_databases]]
 binding = "DB"
 database_name = "cardspotdb"
-
+database_id = "da598473-2828-417b-ba25-34d409930b1a"
 
 [env.dev]
 name = "cardspot-server-dev"
@@ -16,4 +16,4 @@ ENVIRONMENT = "dev"
 [[env.dev.d1_databases]]# 开发数据库
 binding = "DB"
 database_name = "cardspotdb_dev"
-# database_id = "3f54e77a-8103-42f3-aa77-d6066f94c1e3"
+database_id = "3f54e77a-8103-42f3-aa77-d6066f94c1e3"
