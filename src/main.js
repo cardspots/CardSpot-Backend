@@ -12,7 +12,11 @@ const app = new Hono()
 app.use(
 	'*',
 	cors({
-		origin: ['https://cardspot.mtf.lgbt', 'http://localhost:5173'],
+		origin: [
+			'https://cardspot.mtf.lgbt',
+			'http://localhost:5173',
+			'https://dev.cardspot-frontend.pages.dev',
+		],
 		allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
 		allowHeaders: ['Content-Type', 'Authorization'],
 		maxAge: 86400,
