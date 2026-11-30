@@ -3,14 +3,14 @@
 -- 表
 -- 用户权限表
 CREATE TABLE IF NOT EXISTS role (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE
 );
-INSERT OR IGNORE INTO role (name)
+INSERT OR IGNORE INTO role (id,name) 
     VALUES
-        ('Admin'),
-        ('Merchant'),
-        ('User');
+        (1,'Admin'),
+        (2,'Merchant'),
+        (3,'User');
 -- 用户表
 CREATE TABLE IF NOT EXISTS users (
     -- 用户基本注册信息
@@ -70,7 +70,9 @@ CREATE TABLE IF NOT EXISTS merchant (
 -- 卡组织信息，用于保存支持的卡组织的商家
 CREATE TABLE IF NOT EXISTS cardScheme (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT CHECK(name IN('CUP','MC','VISA','JCB')),
+    name TEXT NOT NULL CHECK(name IN(
+        'CUP','MC','VISA','JCB','AMEX','DISCOVER','DINERS','RUPAY','ELO','MIR'
+    )),
     merchant_id INTEGER NOT NULL,
     FOREIGN KEY (merchant_id)
         REFERENCES merchant(id)
@@ -79,17 +81,18 @@ CREATE TABLE IF NOT EXISTS cardScheme (
     UNIQUE (merchant_id, name)
 );
 
+--暂时不建表
 -- 支持的钱包形式，是支持apple wallet还是google wallet？
-CREATE TABLE IF NOT EXISTS digitalWallet(
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT CHECK(name IN('Apple','google')),
-    merchant_id INTEGER NOT NULL,
-    FOREIGN KEY (merchant_id)
-        REFERENCES merchant(id)
-        ON DELETE CASCADE,
-    
-    UNIQUE(merchant_id, name)
-);
+--CREATE TABLE IF NOT EXISTS digitalWallet(
+--    id INTEGER PRIMARY KEY AUTOINCREMENT,
+--    name TEXT CHECK(name IN('AppleWallet','googleWallet')),
+--    merchant_id INTEGER NOT NULL,
+--    FOREIGN KEY (merchant_id)
+--        REFERENCES merchant(id)
+--        ON DELETE CASCADE,
+--    
+--    UNIQUE(merchant_id, name)
+--);
 
 --支持的刷卡方式
 CREATE TABLE IF NOT EXISTS entryMode(
