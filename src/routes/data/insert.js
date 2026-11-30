@@ -32,7 +32,7 @@ ins.post('/', authMiddleware, async (c) => {
 	//将非必填项填充为NULL
 	const company_id_ins = company_id ? company_id : null
 	const district_ins = district ? district : null
-	const selfService_ins = selfService ? selfService : null
+	const selfService_ins = selfService == 0 ? 0 : 1
 
 	//用户偷懒每天的让它补上
 	if (!name || !address || !prov || !city || !lat || !lng) {
