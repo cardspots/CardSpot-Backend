@@ -2,6 +2,8 @@ import { Hono } from 'hono'
 import { authMiddleware } from '../../utils/auth.js'
 import { verifyTurnstile } from '../../utils/turnstile.js'
 
+import { pca } from 'cn-division'
+
 const ins = new Hono()
 
 ins.post('/', authMiddleware, async (c) => {
@@ -25,6 +27,28 @@ ins.post('/', authMiddleware, async (c) => {
 	const company_id_ins = company_id ? company_id : null
 	const district_ins = district ? district : null
 	const selfService_ins = selfService ? selfService : null
+
+	//用户偷懒每天的让它补上
+	if (!name || !address || !prov || !city || !lat || !lng) {
+		return c.json(
+			{
+				error: '未填必填项目',
+			},
+			400,
+		)
+	}
+
+	//用户输错了行政区划
+	const provVerified = Object.hasOwn(pca, prov)
+	const cityVerified = provVerified && Object.hasOwn(pca[prov], city)
+	const districtVerified = cityVerified && pca[prov][city].includes(district)
+
+	if (!provVerified || !cityVerified || !districtVerified) {
+    return c.json({
+        errcode: 400,
+        error: '行政区划信息无效'
+    }, 400)
+}
 
 	//if(!company_id)
 	const user = c.get('user')

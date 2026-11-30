@@ -12,6 +12,7 @@
     },
     "dependencies": {
         "bcryptjs": "^3.0.3",
+        "cn-division": "^2026.0.1",
         "cookie": "^2.0.2",
         "cors": "^2.8.6",
         "hono": "^4.13.21"
