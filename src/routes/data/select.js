@@ -2,8 +2,9 @@ import { Hono } from 'hono'
 
 const sel = new Hono()
 
+//查询商家请求
 sel.post('/', async (c) => {
-	const body = await c.req.json().catch(() => null) //调用用户post的元数据
+	const body = await c.req.json().catch(() => null) //调用前端post的元数据
 	if (!body) return c.json({ error: '没有限定筛选条件' }, 400)
 
 	const { city, district, verify } = body
@@ -38,16 +39,32 @@ sel.post('/', async (c) => {
 		.all()
 
 	if (!merchant.results || merchant.results.length == 0) {
-		//检查是否有用户
+		//检查结果是否有效
 		return c.json({ error: '未查询到商家' }, 404)
 	}
+	
+
+	const [cardScheme, entryMode] = await Promise.all([
+		c.env.DB.prepare(
+			`SELECT name FROM cardScheme WHERE merchant_id = ?`
+		).bind(merchant.results.id).all(),
+
+		c.env.DB.prepare(
+			`SELECT mode FROM entryMode WHERE merchant_id = ?`
+		).bind(merchant.results.id).all()
+	])
+
+	
 
 	return c.json({
 		ok: true,
 		merchant,
+		cardScheme,
+		entryMode
 	})
 })
 
+//查询连锁店的请求
 sel.get('/company', async (c) => {
 	try {
 		const company = await c.env.DB.prepare('SELECT * FROM company').all()

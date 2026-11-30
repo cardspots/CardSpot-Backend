@@ -38,10 +38,19 @@ pf.get('/', authMiddleware, async (c) => {
 		)
 			.bind(user.name)
 			.first()
+
 		if (!userProfile) return c.json({ error: '查无此人' }, 404)
+
+		const userAddedMerchant = await c.env.DB.prepare(
+			`SELECT id,name,city,address FROM merchant WHERE added_user_id = ?`,
+		)
+			.bind(userProfile.id)
+			.all()
+
 		return c.json({
 			ok: true,
-			userProfile,
+			userProfile: userProfile,
+			userAddedMerchant: userAddedMerchant.results,
 			myself: true,
 		})
 	} catch {

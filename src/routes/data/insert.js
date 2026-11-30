@@ -94,7 +94,6 @@ ins.post('/', authMiddleware, async (c) => {
 		}
 
 		try {
-			//console.log(name,company_id,address,prov,city,district,lng,lat,user.sub,selfService)
 			const resultMerchant = await c.env.DB.prepare(
 				`INSERT INTO merchant (
 					name,
