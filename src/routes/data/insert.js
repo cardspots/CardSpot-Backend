@@ -34,6 +34,14 @@ ins.post('/', authMiddleware, async (c) => {
 		if (!turnstileToken) return c.json({ error: '请证明你是人' }, 400)
 		// Cloudflare Turnstile 验证
 		const allowedHostnames = c.env.ENVIRONMENT
+
+		//debug
+		console.log('Turnstile config:', {
+			tokenReceived: typeof body.turnstileToken === 'string' && !!body.turnstileToken,
+			secretConfigured: !!c.env.TURNSTILE_SECRET,
+			environment: c.env.ENVIRONMENT,
+		})
+
 		const verified = await verifyTurnstile(
 			body.turnstileToken,
 			c.env.TURNSTILE_SECRET,
