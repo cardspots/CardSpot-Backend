@@ -14,6 +14,7 @@ app.use(
 	cors({
 		origin: [
 			'https://cardspot.mtf.lgbt',
+			'https://preview.cardspot.mtf.lgbt',
 			'http://localhost:5173',
 			'http://localhost:8787',
 			'http://localhost:8788',
