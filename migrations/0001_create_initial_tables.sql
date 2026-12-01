@@ -81,18 +81,17 @@ CREATE TABLE IF NOT EXISTS cardScheme (
     UNIQUE (merchant_id, name)
 );
 
---暂时不建表
 -- 支持的钱包形式，是支持apple wallet还是google wallet？
---CREATE TABLE IF NOT EXISTS digitalWallet(
---    id INTEGER PRIMARY KEY AUTOINCREMENT,
---    name TEXT CHECK(name IN('AppleWallet','googleWallet')),
---    merchant_id INTEGER NOT NULL,
---    FOREIGN KEY (merchant_id)
---        REFERENCES merchant(id)
---        ON DELETE CASCADE,
---    
---    UNIQUE(merchant_id, name)
---);
+CREATE TABLE IF NOT EXISTS digitalWallet(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT CHECK(name IN('AppleWallet','googleWallet')),
+    merchant_id INTEGER NOT NULL,
+    FOREIGN KEY (merchant_id)
+        REFERENCES merchant(id)
+        ON DELETE CASCADE,
+    
+    UNIQUE(merchant_id, name)
+);
 
 --支持的刷卡方式
 CREATE TABLE IF NOT EXISTS entryMode(

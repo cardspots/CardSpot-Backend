@@ -6,8 +6,10 @@
     "scripts": {
         "dev": "wrangler dev",
         "deploy": "wrangler deploy",
-        "db:local": "rm -rf .wrangler/state && wrangler d1 migrations apply cardspotdb --local",
-        "db:remote": "npx wrangler d1 migrations apply cardspotdb --remote",
+        "db:local": "wrangler d1 migrations apply cardspotdb --local",
+        "db:local:del": "rm -rf .wrangler/state",
+        "db:cld": "npx wrangler d1 migrations apply cardspotdb --remote",
+        "db:cld:dev": "npx wrangler d1 migrations apply cardspotdb_dev --remote --env dev",
         "format": "prettier --write src/*"
     },
     "dependencies": {
