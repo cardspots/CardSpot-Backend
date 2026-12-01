@@ -1,10 +1,12 @@
 const VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify'
 
 export async function verifyTurnstile(token, secret, ip, allowedHostname) {
-	const allowedHostnames =
-		allowedHostname === 'dev'
-			? ['localhost', '127.0.0.1']
-			: ['cardspot.mtf.lgbt','preview.cardspot.mtf.lgbt']
+	const allowedHostnames = [
+		'localhost',
+		'127.0.0.1',
+		'cardspot.mtf.lgbt',
+		'preview.cardspot.mtf.lgbt',
+	]
 	if (typeof token !== 'string' || !token || !secret) {
 		return {
 			success: false,

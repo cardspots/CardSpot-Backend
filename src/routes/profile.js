@@ -18,7 +18,7 @@ pf.get('/:username', optionalAuthMiddleware, async (c) => {
 			.bind(username)
 			.first()
 		if (!userProfile) return c.json({ error: '查无此人' }, 404)
-		
+
 		const userAddedMerchant = await c.env.DB.prepare(
 			`SELECT id,name,city,address FROM merchant WHERE added_user_id = ?`,
 		)
