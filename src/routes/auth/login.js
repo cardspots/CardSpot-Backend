@@ -42,11 +42,11 @@ login.post('/', async (c) => {
 
 		// 签发 JWT
 		const payload = {
-			sub: String(user.id), // 标准字段，存用户 ID
+			sub: String(user.id), // 标准字段存用户 ID
 			name: user.name,
 			exp: Math.floor(Date.now() / 1000) + 60 * 60 * 24, // 24 小时后过期
 		}
-		const secret = c.env.JWT_SECRET // 密钥从环境变量读，别写死在代码里
+		const secret = c.env.JWT_SECRET
 		const token = await sign(payload, secret, 'HS256')
 
 		setCookie(c, 'auth_token', token, {

@@ -15,6 +15,8 @@ app.use(
 		origin: [
 			'https://cardspot.mtf.lgbt',
 			'http://localhost:5173',
+			'http://localhost:8787',
+			'http://localhost:8788',
 			'https://dev.cardspot-frontend.pages.dev',
 		],
 		allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],

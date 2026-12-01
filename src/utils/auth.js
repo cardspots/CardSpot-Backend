@@ -8,7 +8,7 @@ export const authMiddleware = async (c, next) => {
 	const token = getCookie(c, 'auth_token')
 
 	if (!token) {
-		return c.json({ error: '请先登录' + token }, 401)
+		return c.json({ error: '请先登录' }, 401)
 	}
 
 	try {
