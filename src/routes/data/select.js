@@ -29,9 +29,9 @@ sel.post('/', async (c) => {
 		params.push(district)
 	}
 	if (verify === 'true') {
-		sql += 'AND verify IS NOT NULL'
+		sql += ' AND verify IS NOT NULL'
 	} else if (verify === 'false') {
-		sql += 'AND verify IS NULL'
+		sql += ' AND verify IS NULL'
 	}
 
 	const merchant = await c.env.DB.prepare(sql)
@@ -42,25 +42,38 @@ sel.post('/', async (c) => {
 		//检查结果是否有效
 		return c.json({ error: '未查询到商家' }, 404)
 	}
-	
+
+	//查询找到的商家相关的卡组织信息和刷卡姿势信息
+	const merchantIds = merchant.results.map((item) => item.id)
+	const placeholders = merchantIds.map(() => '?').join(', ')
 
 	const [cardScheme, entryMode] = await Promise.all([
 		c.env.DB.prepare(
-			`SELECT name FROM cardScheme WHERE merchant_id = ?`
-		).bind(merchant.results.id).all(),
+			`
+			SELECT merchant_id, name
+			FROM cardScheme
+			WHERE merchant_id IN (${placeholders})
+		`,
+		)
+			.bind(...merchantIds)
+			.all(),
 
 		c.env.DB.prepare(
-			`SELECT mode FROM entryMode WHERE merchant_id = ?`
-		).bind(merchant.results.id).all()
+			`
+			SELECT merchant_id, mode
+			FROM entryMode
+			WHERE merchant_id IN (${placeholders})
+		`,
+		)
+			.bind(...merchantIds)
+			.all(),
 	])
-
-	
 
 	return c.json({
 		ok: true,
 		merchant,
 		cardScheme,
-		entryMode
+		entryMode,
 	})
 })
 
