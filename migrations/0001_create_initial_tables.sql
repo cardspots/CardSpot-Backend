@@ -19,15 +19,24 @@ CREATE TABLE IF NOT EXISTS users (
     email TEXT UNIQUE,
     passwd_hash TEXT NOT NULL,
     role_id INT NOT NULL,
-    email_verify INT NOT NULL CHECK(email_verify IN (1,0)),
+    email_verify INT NOT NULL,
     banned INT NOT NULL CHECK(banned IN (1,0)) DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (role_id)
         REFERENCES role(id)
         ON DELETE CASCADE
 );
-INSERT OR IGNORE INTO users (name,email,passwd_hash,role_id,email_verify,banned)
-    VALUES ('TEST','fuck@pronhub.com','1145141919810',3,1,0);
+
+CREATE TABLE IF NOT EXISTS email_verify (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    email TEXT NOT NULL,
+    code_hash TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id)
+        REFERENCES users(id)
+        ON DELETE CASCADE
+);
 
 -- 连锁品牌表
 CREATE TABLE IF NOT EXISTS company (
