@@ -3,7 +3,7 @@ import { deleteCookie } from 'hono/cookie'
 
 const logout = new Hono()
 
-logout.post('/logout', (c) => {
+logout.get('/', (c) => {
 	deleteCookie(c, 'auth_token', {
 		path: '/',
 	})

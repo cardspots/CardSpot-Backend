@@ -10,6 +10,7 @@
         "db:local:del": "rm -rf .wrangler/state",
         "db:cld": "npx wrangler d1 migrations apply cardspotdb --remote",
         "db:cld:dev": "npx wrangler d1 migrations apply cardspotdb_dev --remote --env dev",
+        "log:dev":"npx wrangler tail --env dev",
         "format": "prettier --write src/*"
     },
     "dependencies": {
